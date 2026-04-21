@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CivicGuide | Election Process Education Assistant</title>
+    <meta name="description" content="An interactive assistant to help you understand the election process, timelines, and steps to becoming an informed voter.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <header class="glass-nav">
+            <div class="container">
+                <div class="logo">
+                    <span class="icon">🗳️</span>
+                    <span class="text">CivicGuide</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#timeline">Timeline</a></li>
+                        <li><a href="#journey">Voter Journey</a></li>
+                        <li><a href="#checklist">Checklist</a></li>
+                        <li><a href="#faq">Assistant</a></li>
+                    </ul>
+                </nav>
+                <div class="header-actions">
+                    <select id="lang-select" class="glass-select">
+                        <option value="en">EN</option>
+                        <option value="hi">HI</option>
+                        <option value="mr">MR</option>
+                    </select>
+                    <button id="theme-toggle" class="theme-btn" title="Toggle Theme">
+                        <span class="icon">🌓</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section id="hero" class="hero">
+                <div class="container">
+                    <div class="hero-content">
+                        <h1 class="animate-up">Master the <span>Election Process</span></h1>
+                        <p class="animate-up delay-1">Your interactive guide to understanding democracy, one step at a time. Empower your vote with knowledge.</p>
+                        <div class="hero-actions animate-up delay-2">
+                            <button class="btn btn-primary" onclick="scrollToSection('journey')">Start Your Journey</button>
+                            <button class="btn btn-secondary" onclick="scrollToSection('timeline')">View Timeline</button>
+                        </div>
+                    </div>
+                    <div class="hero-visual animate-fade delay-2">
+                        <div class="countdown-card glass">
+                            <div class="card-header" id="t-countdown-label">Days to Election</div>
+                            <div class="countdown-timer" id="countdown-timer">
+                                <div class="timer-unit"><span id="days">00</span><small>Days</small></div>
+                                <div class="timer-unit"><span id="hours">00</span><small>Hrs</small></div>
+                                <div class="timer-unit"><span id="mins">00</span><small>Mins</small></div>
+                            </div>
+                        </div>
+                        <div class="floating-card glass">
+                            <div class="card-header" id="t-next-event">Next Event</div>
+                            <div class="card-body">
+                                <h3 id="t-event-title">General Election</h3>
+                                <div class="timer" id="t-event-status">Registration Active</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="timeline" class="section timeline-section">
+                <div class="container">
+                    <h2 class="section-title">Election Cycle Timeline</h2>
+                    <div class="timeline-container">
+                        <div class="timeline-line"></div>
+                        <div class="timeline-nodes" id="timeline-nodes">
+                            <!-- Injected by main.js -->
+                        </div>
+                    </div>
+                    <div id="node-detail" class="node-detail glass">
+                        <p>Click a timeline event to see details.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="journey" class="section journey-section">
+                <div class="container">
+                    <h2 class="section-title">The Voter's Journey</h2>
+                    <div class="journey-stepper glass">
+                        <div class="stepper-header">
+                            <div class="step active" data-step="1">1. Register</div>
+                            <div class="step" data-step="2">2. Research</div>
+                            <div class="step" data-step="3">3. Cast Vote</div>
+                            <div class="step" data-step="4">4. Impact</div>
+                        </div>
+                        <div class="stepper-content" id="journey-content">
+                            <!-- Injected by main.js -->
+                        </div>
+                        <div class="stepper-actions">
+                            <button class="btn btn-icon" id="prev-step" disabled>&larr;</button>
+                            <button class="btn btn-primary" id="next-step">Next Step &rarr;</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="checklist" class="section checklist-section">
+                <div class="container">
+                    <div class="checklist-grid">
+                        <div class="checklist-info">
+                            <h2 class="section-title left">Voter Readiness Checklist</h2>
+                            <p>Stay prepared and ensure your voice is heard. Complete these essential steps before election day.</p>
+                            <div class="progress-container">
+                                <div class="progress-bar" id="checklist-progress"></div>
+                                <span id="progress-text">0% Completed</span>
+                            </div>
+                        </div>
+                        <div class="checklist-items glass" id="checklist-items">
+                            <!-- Injected by main.js -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="faq" class="section assistant-section">
+                <div class="container">
+                    <div class="assistant-ui glass">
+                        <div class="assistant-header">
+                            <h3>Civic Assistant</h3>
+                            <span class="status">Online</span>
+                        </div>
+                        <div class="chat-area" id="chat-area">
+                            <div class="msg assistant">Hello! I'm your Civic Assistant. What can I help you understand about the election process today?</div>
+                        </div>
+                        <div class="chat-suggestions" id="chat-suggestions">
+                            <button class="suggestion">How do I register?</button>
+                            <button class="suggestion">What is a primary?</button>
+                            <button class="suggestion">How are votes counted?</button>
+                        </div>
+                        <div class="chat-input-container">
+                            <input type="text" id="chat-input" placeholder="Type your question here..." autocomplete="off">
+                            <button id="chat-send" class="btn-primary">
+                                <span>Send</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="scanner" class="section scanner-section">
+                <div class="container">
+                    <h2 class="section-title">Interactive ID Validator</h2>
+                    <div class="scanner-grid glass">
+                        <div class="scanner-controls">
+                            <h3>Select ID Type</h3>
+                            <div class="id-options">
+                                <button class="id-btn active" onclick="selectID('voter')">Voter ID</button>
+                                <button class="id-btn" onclick="selectID('passport')">Passport</button>
+                                <button class="id-btn" onclick="selectID('license')">DL</button>
+                            </div>
+                            <div class="id-details" id="id-details">
+                                <p>Select an ID to see validation requirements.</p>
+                            </div>
+                        </div>
+                        <div class="scanner-visual">
+                            <div class="id-card-sim" id="id-sim">
+                                <div class="id-photo"></div>
+                                <div class="id-line short"></div>
+                                <div class="id-line long highlight" id="id-highlight"></div>
+                                <div class="id-line long"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="quiz" class="section quiz-section">
+                <div class="container">
+                    <h2 class="section-title">Civic Master Challenge</h2>
+                    <div class="quiz-container glass">
+                        <div id="quiz-start">
+                            <h3>Test Your Knowledge</h3>
+                            <p>Complete the challenge to earn your Civic Pro digital badge!</p>
+                            <button class="btn btn-primary" onclick="startQuiz()">Start Challenge</button>
+                        </div>
+                        <div id="quiz-play" style="display: none;">
+                            <div class="quiz-header">
+                                <span id="quiz-progress">Question 1/3</span>
+                            </div>
+                            <div id="quiz-question" class="question-text"></div>
+                            <div id="quiz-options" class="options-grid"></div>
+                        </div>
+                        <div id="quiz-result" style="display: none; text-align: center;">
+                            <div class="badge-container">
+                                <div class="civic-badge">
+                                    <span class="star">★</span>
+                                    <span class="label">CIVIC PRO</span>
+                                </div>
+                            </div>
+                            <h3>Challenge Complete!</h3>
+                            <p id="result-text"></p>
+                            <button class="btn btn-primary" id="download-btn" onclick="downloadBadge()" style="margin-right: 1rem;">Download Badge</button>
+                            <button class="btn btn-secondary" onclick="resetQuiz()">Try Again</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="container footer-grid">
+                <div class="footer-info">
+                    <p>&copy; 2026 CivicGuide. Educational project for Challenge 2.</p>
+                </div>
+                <div class="footer-credits">
+                    <p class="name">SYED ABRAR AHMED</p>
+                    <p class="school">AIT PUNE</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>
